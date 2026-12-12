@@ -1,0 +1,33 @@
+name: Bug report
+description: Something isn't styled or printed the way you expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead? A screenshot of the terminal helps.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Code to reproduce
+      description: The smallest snippet that shows the problem.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: prettier_prints version
+      placeholder: "e.g. 3.2.0 (pip show prettier-prints)"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version, OS and terminal
+      placeholder: "e.g. Python 3.12, macOS 15, iTerm2"
+    validations:
+      required: true
