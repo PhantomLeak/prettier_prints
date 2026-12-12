@@ -9,16 +9,23 @@
 <!-- TODO: demo GIF goes here -->
 
 ```python
-from prettier_prints.prettier_printsv2 import Output
+from prettier_prints import red, green, bold
 
-pp = Output()
-print(pp.msg("Error:").red().bold(), "file not found")
-print(pp.msg(f"Saved {pp.msg('config.yml').bold()}").green())
+print(red("Error:").bold(), "file not found")
+print(green(f"Saved {bold('config.yml')}"))
 ```
 
 ```bash
 pip install prettier-prints
 ```
+
+### Quick start
+Every color and modifier in [Available styling](#available-styling) can be imported directly
+from `prettier_prints`. Each one takes any printable value (`red(42)` works) and returns a styled `Output`,
+so you can keep chaining (`red("x").bold()`) or nest (`bold(red("x"))`).
+
+Styled values work in `print` and f-strings. They are not `str`, so `red("x") + "y"` raises
+`TypeError`; use an f-string (`f"{red('x')}y"`) or `str(red("x"))` instead.
 
 ### Why prettier_prints?
 - **Zero dependencies**: pure Python, nothing else to install.
@@ -144,6 +151,10 @@ python -m pytest --output   # also display color swatches, nested styles and JSO
 ```
 Combine with pytest's own flags as usual, e.g. `python -m pytest -v --output`.
 The tests also run without pytest: `python -m unittest discover -s tests -t .` (visual output is not shown).
+
+## What's new in 3.2.0
+- Chalk-style imports: `from prettier_prints import red, bold` for every color and modifier.
+  `Output` can also be imported from `prettier_prints` directly.
 
 ## What's new in 3.1.0
 - v2 `Output` calls return new values instead of modifying the original, so stored results
